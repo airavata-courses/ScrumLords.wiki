@@ -8,7 +8,7 @@ Each of the 7 tabs above need to opened in a [conda](https://docs.anaconda.com/a
 
 `conda activate manager`
 
-In the first tab, after activating the environment, run this one time command: 
+In the first tab, after activating the environment, run this **one-time command**: 
 
 `pip install -r requirements-dev.txt` 
 
