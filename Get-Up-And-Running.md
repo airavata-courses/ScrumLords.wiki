@@ -9,7 +9,7 @@ To get started with the **weather forecast app**, you'll need to run the service
 
 ## Setting Up Prerequisites
 
-_**First step is to clone this repository.**_
+_**First step is to clone this repository.**_ Then switch to `testing` branch.
 
 Make sure your system has the following installed:
 * Python 3
@@ -34,7 +34,7 @@ You also need to install either conda or virtualenv so that you can create and r
 
 First, make sure you are in the `ScrumLords` directory. Now, we will start each service sequentially.
 
-### 1. API Manager
+### 1. API Manager (Port: 8000)
 
 1. Open a new tab in terminal in `ScrumLords` directory.
 2. `cd` into `manager`
@@ -50,7 +50,7 @@ First, make sure you are in the `ScrumLords` directory. Now, we will start each 
 
     `sudo ./runserver.sh`
 
-### 2. Session Manager
+### 2. Session Manager (Port: 8100)
 
 1. Open a new tab in terminal in `ScrumLords` directory.
 2. `cd` into `session_manager`
@@ -65,7 +65,7 @@ First, make sure you are in the `ScrumLords` directory. Now, we will start each 
 
     `sudo ./runserver.sh`
 
-### 3. Data Retrieval
+### 3. Data Retrieval (Port: 8200)
 
 1. Open a new tab in terminal in `ScrumLords` directory.
 2. `cd` into `weather_data_retrieval`
@@ -80,7 +80,7 @@ First, make sure you are in the `ScrumLords` directory. Now, we will start each 
 
     `sudo ./runserver.sh`
 
-### 4. Model Execution
+### 4. Model Execution (Port: 8300)
 
 1. Open a new tab in terminal in `ScrumLords` directory.
 2. `cd` into `model_execution`
@@ -95,7 +95,7 @@ First, make sure you are in the `ScrumLords` directory. Now, we will start each 
 
     `sudo ./runserver.sh`
 
-### 5. Post Processing And Analysis
+### 5. Post Processing And Analysis (Port: 8400)
 
 1. Open a new tab in terminal in `ScrumLords` directory.
 
@@ -105,7 +105,7 @@ First, make sure you are in the `ScrumLords` directory. Now, we will start each 
 
 4. Now, to **start the server**, run: `./mvnw spring-boot:run`
 
-### 6. Google Pubsub Emulator
+### 6. Google Pubsub Emulator  (Port: 8085)
 
 Assuming you have set up the Google Cloud SDK and Google Pubsub Emulator, follow these steps:
 1.  Open a new tab in terminal in `ScrumLords` directory.
@@ -134,7 +134,7 @@ Assuming you have set up the Google Cloud SDK and Google Pubsub Emulator, follow
 
     `sudo ./pubsub_setup.sh`
 
-### 8. User Management and User Interface
+### 8. User Management and User Interface (Port: 5000 and 3000 respectively)
 
 1.  Open a new tab in terminal in `ScrumLords` directory.
 
@@ -150,4 +150,4 @@ Assuming you have set up the Google Cloud SDK and Google Pubsub Emulator, follow
 
 7. `npm run dev`. This will run both Express and React.
 
-The web application will launch in `localhost:3000/`.
+The web application will launch on `localhost:3000/`.
