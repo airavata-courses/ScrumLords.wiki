@@ -14,9 +14,15 @@ In the first tab, after activating the environment, run this **one-time command*
 
 This will make sure all required python packages are installed and ready to use.
 
-The next step would be to start each server. In each of the _first 4_ tabs, depending on your OS and shell type, run:
+The next step would be to start each server. In each of the _first 4_ tabs, depending on your OS and shell type, run either of these commands:
 
-`zsh runserver.sh` or `bash runserver.sh` or `./runserver.sh` or `sudo ./runserver.sh`
+`zsh runserver.sh`
+
+`bash runserver.sh`
+
+`./runserver.sh`
+
+`sudo ./runserver.sh`
 
 For the 5th tab, i.e. the post_processing service, assuming that your machine has [java](https://www.oracle.com/technetwork/java/javase/downloads/index.html) installed, run the following command to start the server:
 
@@ -28,12 +34,15 @@ The next step is to turn on the pubsub emulator and create the topics and subscr
 
 `gcloud beta emulators pubsub start`
 
-The above command should start running the emulator on port 8085. Next step is to run the following command in the **6th tab**, again depending on your OS and shell type:
+The above command should start running the emulator on port 8085. Next step is to run either of the following commands in the **6th tab**, again depending on your OS and shell type:
 
 `zsh pubsub_setup.sh`
-or `bash pubsub_setup.sh`
-or `./pubsub_setup.sh`
-or `sudo ./pubsub_setup.sh`
+
+`bash pubsub_setup.sh`
+
+`./pubsub_setup.sh`
+
+`sudo ./pubsub_setup.sh`
 
 That's it! The backend is ready to roll. 
 
