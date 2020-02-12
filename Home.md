@@ -30,7 +30,10 @@ The next step is to turn on the pubsub emulator and create the topics and subscr
 
 The above command should start running the emulator on port 8085. Next step is to run the following command in the **6th tab**, again depending on your OS and shell type:
 
-`zsh pubsub_setup.sh` or `bash pubsub_setup.sh` or `./pubsub_setup.sh` or `sudo ./pubsub_setup.sh`
+`zsh pubsub_setup.sh`
+or `bash pubsub_setup.sh`
+or `./pubsub_setup.sh`
+or `sudo ./pubsub_setup.sh`
 
 That's it! The backend is ready to roll. 
 
