@@ -98,23 +98,32 @@ First, make sure you are in the `ScrumLords` directory. Now, we will start each 
 ### 5. Post Processing And Analysis
 
 1. Open a new tab in terminal in `ScrumLords` directory.
+
 2. `cd` into `Postprocessor-microservice`
+
 3. `conda activate manager`
+
 4. Now, to **start the server**, run: `./mvnw spring-boot:run`
 
 ### 6. Google Pubsub Emulator
 
 Assuming you have set up the Google Cloud SDK and Google Pubsub Emulator, follow these steps:
 1.  Open a new tab in terminal in `ScrumLords` directory.
+
 2. `cd` into `manager`
+
 3. `conda activate manager`
+
 4. `gcloud beta emulators pubsub start`. This will start running the _**``emulator``**_ on port 8085.
 
 ### 7. Setting up Pubsub Topics and Subscriptions
 
 1.  Open a new tab in terminal in `ScrumLords` directory.
+
 2. `cd` into `manager`
+
 3. `conda activate manager`
+
 4. Now run _**any one**_ of the following commands, again depending on your OS and shell type:
 
     `zsh pubsub_setup.sh`
@@ -128,11 +137,17 @@ Assuming you have set up the Google Cloud SDK and Google Pubsub Emulator, follow
 ### 8. User Management and User Interface
 
 1.  Open a new tab in terminal in `ScrumLords` directory.
+
 2. `cd` into `user_interface/client`
+
 3. `npm install`. This will install all client dependencies.
+
 4. Go back to `ScrumLords` directory.
+
 5. `cd` into `user_server`
+
 6. `npm install`. This will install all server dependencies.
+
 7. `npm run dev`. This will run both Express and React.
 
 The web application will launch in `localhost:3000/`.
