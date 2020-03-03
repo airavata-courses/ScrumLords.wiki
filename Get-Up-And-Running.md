@@ -107,7 +107,7 @@ First, make sure you are in the `ScrumLords` directory. Now, we will start each 
 
 1. Open a new tab in terminal in `ScrumLords` directory.
 
-2. `cd` into `Postprocessor-microservice`
+2. `cd` into `postprocessor`
 
 3. Now, to **start the server**, run: `./mvnw spring-boot:run`
 
