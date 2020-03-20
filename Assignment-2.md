@@ -1,0 +1,64 @@
+# Welcome to the ScrumLords wiki!
+
+
+## Firing Up The Project
+
+First, make sure you have cloned the project are in the `ScrumLords` directory. Now, we will start the project setup sequentially.
+
+### 1. Create Kubernetes Cluster
+
+1. Open a new terminal tab in `ScrumLords` directory and run the following command
+
+`gcloud beta container --project "<YOUR_PROJECT_ID>" clusters create "weather-forecast-cluster" --zone "us-central1-c" --no-enable-basic-auth --cluster-version "1.14.10-gke.17" --machine-type "n1-standard-2" --image-type "COS" --disk-type "pd-standard" --disk-size "100" --metadata disable-legacy-endpoints=true --scopes "https://www.googleapis.com/auth/cloud-platform" --num-nodes "3" --enable-stackdriver-kubernetes --enable-ip-alias --network "projects/<YOUR_PROJECT_ID>/global/networks/default" --subnetwork "projects/<YOUR_PROJECT_ID>/regions/us-central1/subnetworks/default" --default-max-pods-per-node "110" --enable-autoscaling --min-nodes "3" --max-nodes "5" --addons HorizontalPodAutoscaling,HttpLoadBalancing --enable-autoupgrade --enable-autorepair && gcloud container clusters get-credentials weather-forecast-cluster --zone us-central1-c --project <YOUR_PROJECT_ID>`
+
+### 2. Setup Helm
+
+    `brew install helm`
+
+    `helm repo add stable https://kubernetes-charts.storage.googleapis.com/`
+
+### 3. Setup Redis
+
+1. Installation Steps
+
+    `helm repo add bitnami https://charts.bitnami.com/bitnami`
+
+    `helm install scrumlords-weather bitnami/redis`
+
+2. Get Redis Password
+
+    `export REDIS_PASSWORD=$(kubectl get secret --namespace default scrumlords-weather-redis -o jsonpath="{.data.redis-password}" | base64 --decode)`
+
+3. Add redis cluster name to `REDIS_HOST`
+
+### 4. Setup Nginx Configuration
+
+    `kubectl apply -f services/manager/deployment/nginx-setup.yaml`
+
+### 5. Deploy Load Balancer
+
+    `kubectl apply -f services/manager/deployment/nginx-ingress-load-balancer-service.yaml`
+
+### 6. Deploy Backend Services
+
+    `zsh deploy_init.sh`
+
+### 7. Setup Cert-Manager
+
+    `kubectl create namespace cert-manager`
+
+    `kubectl apply --validate=false -f services/manager/deployment/cert-manager.yaml`
+
+### 8. Get Ingress IP
+
+    `kubectl get svc --namespace=ingress-nginx`
+
+### 9. Create A records on your Domain Management Service
+
+### 10. Create LetsEncrypt Prod Issuer
+
+    `kubectl create -f services/manager/deployment/production-issuer.yaml`
+
+### 11. Create Ingress Resource
+
+    `kubectl apply -f services/manager/deployment/nginx-ingress-resource.yaml`
