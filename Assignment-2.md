@@ -68,28 +68,39 @@ First, make sure you have cloned the project are in the `ScrumLords` directory. 
 ## Load Testing Results
 
 ### 1 Replica
+**Graph**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/1rep-Graph%20Results.png)
+**Summary Report**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/1rep-Summary%20Report.png)
 ### 3 Replicas
+**Graph**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/3rep-graph.png)
 
+**Summary report**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/3rep-summary%20report.png)
 
+**Aggregate report**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/3rep-aggregate%20report.png)
 
 ### 5 Replicas
+**Graph**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-graph.png)
 
+**Summary report
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-summary%20report.png)
 
+**Aggregate Report**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-aggregate%20report.png)
 
 ### 5 Replicas - Breaking Point
-
+**Graph**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-break-graph.png)
 
+**Summary report**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-break-summary%20report.png)
 
+**Aggregate Report**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-break-aggregate%20report.png)
 
+**System Status Report**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-break%20example.png)
