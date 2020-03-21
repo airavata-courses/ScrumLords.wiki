@@ -94,12 +94,12 @@ Cert Manager uses LetsEncrypt to generate free TLS certificates. Read more about
 
 ## Load Testing Results
 
-### 1 Replica
+### 1 Replica (3000 users | 200 sec ramp-up time)
 **Graph**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/1rep-Graph%20Results.png)
 **Summary Report**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/1rep-Summary%20Report.png)
-### 3 Replicas
+### 3 Replicas (3000 users | 100 sec ramp-up time)
 **Graph**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/3rep-graph.png)
 
@@ -109,7 +109,7 @@ Cert Manager uses LetsEncrypt to generate free TLS certificates. Read more about
 **Aggregate report**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/3rep-aggregate%20report.png)
 
-### 5 Replicas
+### 5 Replicas (3000 users | 100 sec ramp-up time)
 **Graph**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-graph.png)
 
@@ -119,7 +119,7 @@ Cert Manager uses LetsEncrypt to generate free TLS certificates. Read more about
 **Aggregate Report**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-aggregate%20report.png)
 
-### 5 Replicas - Breaking Point
+### 5 Replicas - Breaking Point (3000 users | 5 sec ramp-up time)
 **Graph**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-break-graph.png)
 
