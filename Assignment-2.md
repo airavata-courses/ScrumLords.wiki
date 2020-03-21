@@ -7,7 +7,7 @@ First, make sure you have cloned the project are in the `ScrumLords` directory. 
 
 ### 1. Create Kubernetes Cluster
 
-a. Create a Google Cloud Platform account if you don't already have one and sign up for the trial that gives you $300 to start with. The entire deploying and testing of this project shouldn't consume more than $100 worth of credits. Also, create a new project once you're in the console and note down its project-id. You'll need it throughout the project.
+a. Create a Google Cloud Platform account if you don't already have one and sign up for the trial that gives you **$300** to start with. The entire deploying and testing of this project shouldn't consume more than **$100** worth of credits. Also, create a new project once you're in the console and note down its project-id. You'll need it throughout the project.
 
 b. If you haven't already installed Google Cloud SDK (gcloud), you can find the instructions [here](https://cloud.google.com/sdk/install#installation_options). When installed, run `gcloud init`, which'll direct you to your browser where you'll need to login to your Google account. Once authenticated, open your previous terminal screen back up and select the project-id that you're going to work with. The consequent steps are pretty staightforward.
 
@@ -58,19 +58,25 @@ Since Google's Load Balancer doesn't _natively_ support https load balancing, we
 
 ### 6. Deploy all services
 
-`zsh deploy_init.sh`
+`./deploy_init.sh`
 
 ### 7. Setup Cert-Manager
 
-    `kubectl create namespace cert-manager`
+We use cert-manager to automatically provision and manage TLS certificates in our Kubernetes cluster. You can read more about it [here](https://cert-manager.io/).
 
-    `kubectl apply --validate=false -f services/manager/deployment/cert-manager.yaml`
+`kubectl create namespace cert-manager`
 
-### 8. Get Ingress IP
+`kubectl apply --validate=false -f services/manager/deployment/cert-manager.yaml`
 
-    `kubectl get svc --namespace=ingress-nginx`
+### 8. Get Load Balancer Ingress external IP
 
-### 9. Create A records on your Domain Management Service
+We need this external IP to create 'A' records in the next step.
+
+`kubectl get svc --namespace=ingress-nginx`
+
+### 9. Create 'A' records on your Domain Management Service.
+
+Since I own the domain _bobbyrathore.com_, I can create 'A' records like _manager.bobbyrathore.com_ and _session.bobbyrathore.com_ that each point to the external IP of the load balancer. My fanout ingress resource will take care of the routes later on, i.e. _manager.bobbyrathore.com_ should redirect to my _manager_ service, _session.bobbyrathore.com_ to my _session_manager_ service and so on, for instance. If you do not own a domain name, you can buy one for like $10 from [Google Domains](https://domains.google/), or you can send me your desired subdomain and the external IP that I can add to my DNS service. For eg. _managertemp.bobbyrathore.com_.
 
 ### 10. Create LetsEncrypt Prod Issuer
 
