@@ -115,6 +115,10 @@ We used [Google Cloud Build](https://cloud.google.com/cloud-build) for CI/CD. By
 7. Apply new deployment
 8. Push branch-name tagged image to GCR
 
+
+***
+
+
 ## Load Testing Results
 
 ### 1 Replica (3000 users | 200 sec ramp-up time)
