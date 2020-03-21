@@ -7,15 +7,15 @@ First, make sure you have cloned the project are in the `ScrumLords` directory. 
 
 ### 1. Create Kubernetes Cluster
 
-a. Create a Google Cloud Platform account if you don't already have one and sign up for the trial that gives you **$300** to start with. The entire deploying and testing of this project shouldn't consume more than **$100** worth of credits. Also, create a new project once you're in the console and note down its project-id. You'll need it throughout the project.
+* Create a Google Cloud Platform account if you don't already have one and sign up for the trial that gives you **$300** to start with. The entire deploying and testing of this project shouldn't consume more than **$100** worth of credits. Also, create a new project once you're in the console and note down its project-id. You'll need it throughout the project.
 
-b. If you haven't already installed Google Cloud SDK (gcloud), you can find the instructions [here](https://cloud.google.com/sdk/install#installation_options). When installed, run `gcloud init`, which'll direct you to your browser where you'll need to login to your Google account. Once authenticated, open your previous terminal screen back up and select the project-id that you're going to work with. The consequent steps are pretty staightforward.
+* If you haven't already installed Google Cloud SDK (gcloud), you can find the instructions [here](https://cloud.google.com/sdk/install#installation_options). When installed, run `gcloud init`, which'll direct you to your browser where you'll need to login to your Google account. Once authenticated, open your previous terminal screen back up and select the project-id that you're going to work with. The consequent steps are pretty staightforward.
 
-c. Open a new terminal tab in `ScrumLords` directory and run the following command
+* Open a new terminal tab in `ScrumLords` directory and run the following command
 
 `gcloud beta container --project "<YOUR_PROJECT_ID>" clusters create "weather-forecast-cluster" --zone "us-central1-c" --no-enable-basic-auth --cluster-version "1.14.10-gke.17" --machine-type "n1-standard-2" --image-type "COS" --disk-type "pd-standard" --disk-size "100" --metadata disable-legacy-endpoints=true --scopes "https://www.googleapis.com/auth/cloud-platform" --num-nodes "3" --enable-stackdriver-kubernetes --enable-ip-alias --network "projects/<YOUR_PROJECT_ID>/global/networks/default" --subnetwork "projects/<YOUR_PROJECT_ID>/regions/us-central1/subnetworks/default" --default-max-pods-per-node "110" --enable-autoscaling --min-nodes "3" --max-nodes "5" --addons HorizontalPodAutoscaling,HttpLoadBalancing --enable-autoupgrade --enable-autorepair`
 
-d. This should take a while. When done, run this command to let your kubectl know which cluster to point to:
+* This should take a while. When done, run this command to let your kubectl know which cluster to point to:
 
 `gcloud container clusters get-credentials weather-forecast-cluster --zone us-central1-c --project <YOUR_PROJECT_ID>`
 
@@ -28,23 +28,23 @@ d. This should take a while. When done, run this command to let your kubectl kno
 
 Here, we'll set up a Redis cluster (1 Master + 2 Slaves) to complement our PubSub message broker service.
 
-a. Add bitnami repo to your helm:
+* Add bitnami repo to your helm:
 
 `helm repo add bitnami https://charts.bitnami.com/bitnami`
 
-b. Install the redis chart:
+* Install the redis chart:
 
 `helm install scrumlords-weather bitnami/redis`
 
-c. Get Redis Password:
+* Get Redis Password:
 
 `export REDIS_PASSWORD=$(kubectl get secret --namespace default scrumlords-weather-redis -o jsonpath="{.data.redis-password}" | base64 --decode)`
 
-d. In each service, there's a _production_jinja.json_ file in the deployment folder. Services that have `REDIS_HOST` environment variable need to be updated with the password obtained from the previous step. The host name is structured like this:
+* In each service, there's a _production_jinja.json_ file in the deployment folder. Services that have `REDIS_HOST` environment variable need to be updated with the password obtained from the previous step. The host name is structured like this:
 
 `redis://:<REDIS_PASSWORD>@scrumlords-weather-redis-master.default.svc.cluster.local:6379`
 
-Replace the REDIS_PASSWORD with your password.
+* Replace the REDIS_PASSWORD with your password.
 
 ### 4. Setup NGINX configuration
 
@@ -89,6 +89,16 @@ Cert Manager uses LetsEncrypt to generate free TLS certificates. Read more about
 ### 11. Create Ingress Resource
 
 `kubectl apply -f services/manager/deployment/nginx-ingress-resource.yaml`
+
+### 12. Check for certificate completion
+
+Wait for the cert-manager to issue valid TLS certificates from the LetsEncrypt acme server.
+
+`kubectl describe certificate`
+
+If the message field shows _"Certificate is up to date and has not expired"_, all your services are completely deployed and exposed on the endpoints that we defined.
+
+### 13. Log on to [ScrumLordsWeather](http://scrumlordsweather.bobbyrathore.com/)!
 
 ***
 
