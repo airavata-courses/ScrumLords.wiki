@@ -62,3 +62,15 @@ First, make sure you have cloned the project are in the `ScrumLords` directory. 
 ### 11. Create Ingress Resource
 
     `kubectl apply -f services/manager/deployment/nginx-ingress-resource.yaml`
+
+***
+
+## Load Testing Results
+
+### 1 Replica
+
+![](https://www.dropbox.com/s/fwhuizkyo7mlmyr/1rep-Graph%20Results.png?dl=0)
+### 3 Replicas
+
+
+### 5 Replicas
