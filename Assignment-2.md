@@ -11,37 +11,42 @@ First, make sure you have cloned the project are in the `ScrumLords` directory. 
 
 `gcloud beta container --project "<YOUR_PROJECT_ID>" clusters create "weather-forecast-cluster" --zone "us-central1-c" --no-enable-basic-auth --cluster-version "1.14.10-gke.17" --machine-type "n1-standard-2" --image-type "COS" --disk-type "pd-standard" --disk-size "100" --metadata disable-legacy-endpoints=true --scopes "https://www.googleapis.com/auth/cloud-platform" --num-nodes "3" --enable-stackdriver-kubernetes --enable-ip-alias --network "projects/<YOUR_PROJECT_ID>/global/networks/default" --subnetwork "projects/<YOUR_PROJECT_ID>/regions/us-central1/subnetworks/default" --default-max-pods-per-node "110" --enable-autoscaling --min-nodes "3" --max-nodes "5" --addons HorizontalPodAutoscaling,HttpLoadBalancing --enable-autoupgrade --enable-autorepair && gcloud container clusters get-credentials weather-forecast-cluster --zone us-central1-c --project <YOUR_PROJECT_ID>`
 
-### 2. Setup Helm
+### 2. Setup [Helm](https://helm.sh/docs/intro/install/) (v3 recommended)
+`brew install helm` for Mac users. For other os, look [here](https://helm.sh/docs/intro/install/).
 
-    `brew install helm`
-
-    `helm repo add stable https://kubernetes-charts.storage.googleapis.com/`
+`helm repo add stable https://kubernetes-charts.storage.googleapis.com/`
 
 ### 3. Setup Redis
 
-1. Installation Steps
+a. Add bitnami repo to your helm:
 
-    `helm repo add bitnami https://charts.bitnami.com/bitnami`
+`helm repo add bitnami https://charts.bitnami.com/bitnami`
 
-    `helm install scrumlords-weather bitnami/redis`
+b. Install the redis chart:
 
-2. Get Redis Password
+`helm install scrumlords-weather bitnami/redis`
 
-    `export REDIS_PASSWORD=$(kubectl get secret --namespace default scrumlords-weather-redis -o jsonpath="{.data.redis-password}" | base64 --decode)`
+c. Get Redis Password:
 
-3. Add redis cluster name to `REDIS_HOST`
+`export REDIS_PASSWORD=$(kubectl get secret --namespace default scrumlords-weather-redis -o jsonpath="{.data.redis-password}" | base64 --decode)`
 
-### 4. Setup Nginx Configuration
+d. In each service, there's a _production_jinja.json_ file in the deployment folder. Services that have `REDIS_HOST` environment variable need to be updated with the password obtained from the previous step. The host name is structured like this:
 
-    `kubectl apply -f services/manager/deployment/nginx-setup.yaml`
+`redis://:<REDIS_PASSWORD>@scrumlords-weather-redis-master.default.svc.cluster.local:6379`
+
+Replace the REDIS_PASSWORD with your password.
+
+### 4. Since Google's Load Balancer doesn't _natively_ support https load balancing, we'll use nginx. To setup nginx configuration, run:
+
+`kubectl apply -f services/manager/deployment/nginx-setup.yaml`
 
 ### 5. Deploy Load Balancer
 
-    `kubectl apply -f services/manager/deployment/nginx-ingress-load-balancer-service.yaml`
+`kubectl apply -f services/manager/deployment/nginx-ingress-load-balancer-service.yaml`
 
-### 6. Deploy Backend Services
+### 6. Deploy all services
 
-    `zsh deploy_init.sh`
+`zsh deploy_init.sh`
 
 ### 7. Setup Cert-Manager
 
