@@ -76,15 +76,19 @@ We need this external IP to create 'A' records in the next step.
 
 ### 9. Create 'A' records on your Domain Management Service.
 
-Since I own the domain _bobbyrathore.com_, I can create 'A' records like _manager.bobbyrathore.com_ and _session.bobbyrathore.com_ that each point to the external IP of the load balancer. My fanout ingress resource will take care of the routes later on, i.e. _manager.bobbyrathore.com_ should redirect to my _manager_ service, _session.bobbyrathore.com_ to my _session_manager_ service and so on, for instance. If you do not own a domain name, you can buy one for like $10 from [Google Domains](https://domains.google/), or you can send me your desired subdomain and the external IP that I can add to my DNS service. For eg. _managertemp.bobbyrathore.com_.
+Since I own the domain _bobbyrathore.com_, I can create 'A' records like _manager.bobbyrathore.com_ and _session.bobbyrathore.com_ that each point to the external IP of the load balancer. My fanout ingress resource will take care of the routes later on, i.e. _manager.bobbyrathore.com_ should redirect to my _manager_ service, _session.bobbyrathore.com_ to my _session_manager_ service and so on, for instance. If you do not own a domain name, you can buy one for like $10 from [Google Domains](https://domains.google/), or you can send me your desired subdomain and the external IP and I'll add them to my DNS service. For eg. _managertemp.bobbyrathore.com_ for your manager service.
 
-### 10. Create LetsEncrypt Prod Issuer
+### 10. Create [LetsEncrypt](https://letsencrypt.org/) Staging and Production Issuer
 
-    `kubectl create -f services/manager/deployment/production-issuer.yaml`
+Cert Manager uses LetsEncrypt to generate free TLS certificates. Read more about it [here](https://letsencrypt.org/).
+
+`kubectl create -f services/manager/deployment/staging-issuer.yaml`
+
+`kubectl create -f services/manager/deployment/production-issuer.yaml`
 
 ### 11. Create Ingress Resource
 
-    `kubectl apply -f services/manager/deployment/nginx-ingress-resource.yaml`
+`kubectl apply -f services/manager/deployment/nginx-ingress-resource.yaml`
 
 ***
 
