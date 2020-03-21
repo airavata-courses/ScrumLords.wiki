@@ -102,6 +102,19 @@ If the message field shows _"Certificate is up to date and has not expired"_, al
 
 ***
 
+## CI/CD
+
+We used [Google Cloud Build](https://cloud.google.com/cloud-build) for CI/CD. By creating build triggers for a push to each microservice branch, we ensured that only that service gets deployed with new changes. Cloud build looks for a cloudbuild.yaml (or json) that gives it instructions to follow a certain sequence of steps. The steps we defined are as follows:
+
+1. Run test cases
+2. Pull base image from GCR
+3. Build new image cached from base
+4. Tag image with commit
+5. Tag image with branch-name
+6. Push commit tagged image to GCR
+7. Apply new deployment
+8. Push branch-name tagged image to GCR
+
 ## Load Testing Results
 
 ### 1 Replica (3000 users | 200 sec ramp-up time)
