@@ -86,7 +86,7 @@ First, make sure you have cloned the project are in the `ScrumLords` directory. 
 **Graph**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-graph.png)
 
-**Summary report
+**Summary report**
 ![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-summary%20report.png)
 
 **Aggregate Report**
