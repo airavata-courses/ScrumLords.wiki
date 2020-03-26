@@ -125,38 +125,80 @@ We used [Google Cloud Build](https://cloud.google.com/cloud-build) for CI/CD. By
 
 ### 1 Replica (3000 users | 200 sec ramp-up time)
 **Graph**
-[[/images/1rep-Graph%20Results.png|alternative_text]]
+[[/images/1rep-Graph Results.png|alternative_text]]
 **Summary Report**
-[[/images/1rep-Summary%20Report.png|alternative_text]]
+[[/images/1rep-Summary Report.png|alternative_text]]
 ### 3 Replicas (3000 users | 100 sec ramp-up time)
 **Graph**
 [[/images/3rep-graph.png|alternative_text]]
 
 **Summary report**
-[[/images/3rep-summary%20report.png|alternative_text]]
+[[/images/3rep-summary report.png|alternative_text]]
 
 **Aggregate report**
-[[/images/3rep-aggregate%20report.png|alternative_text]]
+[[/images/3rep-aggregate report.png|alternative_text]]
 
 ### 5 Replicas (3000 users | 100 sec ramp-up time)
 **Graph**
 [[/images/5rep-graph.png|alternative_text]]
 
 **Summary report**
-[[/images/5rep-summary%20report.png|alternative_text]]
+[[/images/5rep-summary report.png|alternative_text]]
 
 **Aggregate Report**
-[[/images/5rep-aggregate%20report.png|alternative_text]]
+[[/images/5rep-aggregate report.png|alternative_text]]
 
 ### 5 Replicas - Breaking Point (3000 users | 5 sec ramp-up time)
 **Graph**
 [[/images/5rep-break-graph.png|alternative_text]]
 
 **Summary report**
-[[/images/5rep-break-summary%20report.png|alternative_text]]
+[[/images/5rep-break-summary report.png|alternative_text]]
 
 **Aggregate Report**
-[[/images/5rep-break-aggregate%20report.png|alternative_text]]
+[[/images/5rep-break-aggregate report.png|alternative_text]]
 
 **System Status Report**
-[[/images/5rep-break%20example.png|alternative_text]]
+[[/images/5rep-break example.png|alternative_text]]
+
+***
+
+## Google Cloud Console Snapshots
+
+### Kubernetes Cluster
+
+[[/images/kube_cluster_1.png|alternative_text]]
+[[/images/kube_cluster_2.png|alternative_text]]
+
+### Services & Ingresses
+
+[[/images/services_ingresses.png|alternative_text]]
+
+### Deployments
+
+[[/images/deployments.png|alternative_text]]
+
+### Firewall Rules
+
+[[/images/firewall_rules.png|alternative_text]]
+
+### Persistent Volume Claims
+
+[[/images/pv_claims.png|alternative_text]]
+
+### Google Container Registry
+
+[[/images/gcr.png|alternative_text]]
+
+### PubSub Topics
+
+[[/images/topics.png|alternative_text]]
+
+### PubSub Subscriptions
+
+[[/images/subscriptions.png|alternative_text]]
+
+### Google Cloud Build
+
+[[/images/build_triggers.png|alternative_text]]
+[[/images/cloud_build_dashboard.png|alternative_text]]
