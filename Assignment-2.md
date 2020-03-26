@@ -117,7 +117,7 @@ We used [Google Cloud Build](https://cloud.google.com/cloud-build) for CI/CD. By
 
 #### Sample build run
 
-![](/diagrams/build_sample.png)
+[[/diagrams/build_sample.png|build_run]]
 ***
 
 
