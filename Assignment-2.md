@@ -1,9 +1,9 @@
 # Welcome to the ScrumLords wiki!
 
 
-## Firing Up The Project
+## Firing up the weather service.
 
-First, make sure you have cloned the project are in the `ScrumLords` directory. Now, we will start the project setup sequentially.
+First, make sure you have cloned the project, are in the `ScrumLords` directory and inside an activated conda environment with the dependencies installed. Now, we shall begin.
 
 ### 1. Create Kubernetes Cluster
 
@@ -115,7 +115,9 @@ We used [Google Cloud Build](https://cloud.google.com/cloud-build) for CI/CD. By
 7. Apply new deployment
 8. Push branch-name tagged image to GCR
 
+#### Sample build run
 
+![](/diagrams/build_sample.png)
 ***
 
 
