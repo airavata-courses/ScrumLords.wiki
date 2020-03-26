@@ -117,7 +117,7 @@ We used [Google Cloud Build](https://cloud.google.com/cloud-build) for CI/CD. By
 
 #### Sample build run
 
-[[/diagrams/build_sample.png|build_run]]
+[[/images/build_sample.png|build_run]]
 ***
 
 
@@ -125,38 +125,38 @@ We used [Google Cloud Build](https://cloud.google.com/cloud-build) for CI/CD. By
 
 ### 1 Replica (3000 users | 200 sec ramp-up time)
 **Graph**
-![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/1rep-Graph%20Results.png)
+[[/images/1rep-Graph%20Results.png|alternative_text]]
 **Summary Report**
-![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/1rep-Summary%20Report.png)
+[[/images/1rep-Summary%20Report.png|alternative_text]]
 ### 3 Replicas (3000 users | 100 sec ramp-up time)
 **Graph**
-![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/3rep-graph.png)
+[[/images/3rep-graph.png|alternative_text]]
 
 **Summary report**
-![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/3rep-summary%20report.png)
+[[/images/3rep-summary%20report.png|alternative_text]]
 
 **Aggregate report**
-![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/3rep-aggregate%20report.png)
+[[/images/3rep-aggregate%20report.png|alternative_text]]
 
 ### 5 Replicas (3000 users | 100 sec ramp-up time)
 **Graph**
-![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-graph.png)
+[[/images/5rep-graph.png|alternative_text]]
 
 **Summary report**
-![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-summary%20report.png)
+[[/images/5rep-summary%20report.png|alternative_text]]
 
 **Aggregate Report**
-![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-aggregate%20report.png)
+[[/images/5rep-aggregate%20report.png|alternative_text]]
 
 ### 5 Replicas - Breaking Point (3000 users | 5 sec ramp-up time)
 **Graph**
-![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-break-graph.png)
+[[/images/5rep-break-graph.png|alternative_text]]
 
 **Summary report**
-![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-break-summary%20report.png)
+[[/images/5rep-break-summary%20report.png|alternative_text]]
 
 **Aggregate Report**
-![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-break-aggregate%20report.png)
+[[/images/5rep-break-aggregate%20report.png|alternative_text]]
 
 **System Status Report**
-![](https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/5rep-break%20example.png)
+[[/images/5rep-break%20example.png|alternative_text]]
