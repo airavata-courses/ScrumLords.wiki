@@ -3,9 +3,7 @@
 ## Problem Statement
 
 Currently, our weather application lacks a service mesh layer on top of the Kubernetes architecture. We plan on integrating a service mesh into our current system architecture that is deployed on Google Cloud Platform using Istio and add features such as service authorization, security, canary deployment, and improved metrics observability.
-Current Architecture
 
- 
 ## Proposed solution
 We would like to implement the following service mesh features:
 1. **Service Authorization** - We use a service mesh to define the communication restrictions between services.
