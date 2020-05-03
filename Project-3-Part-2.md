@@ -27,3 +27,27 @@ We also configured Sentry into all the services and tested the notification to s
  - [Add sentry to all services](https://github.com/airavata-courses/ScrumLords/issues/146)
  - [Investigate stackdriver logs](https://github.com/airavata-courses/ScrumLords/issues/151)
  - [Provision staging server for lets-encrypt](https://github.com/airavata-courses/ScrumLords/issues/149)
+
+
+### Team Member Contributions
+
+#### Bobby Rathore
+
+ - Add horizontal pod autoscaling to all services.
+ - Add automatic node scaling for GKE worker nodes.
+ - Integrate all microservices with Sentry monitoring tool.
+ - Add stackdriver monitoring to kubernetes cluster.
+ - Implement Anthos security mesh (internal GCP) to compare results with Istio's.
+ - Provision TLS certificates for all services using cert-manager.
+ - Register the certificates on Lets-Encrypt staging and production servers for individual service authorization (HTTPs).
+ - Debugging and tracing deployment failures on Istio sidecars.
+
+#### Dhruv Yadwadkar
+
+ - Contribution #1
+ - Contribution #2
+
+#### Yash Jain
+
+ - Contribution #1
+ - Contribution #2
