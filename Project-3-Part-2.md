@@ -28,6 +28,42 @@ We also configured Sentry into all the services and tested the notification to s
  - [Investigate stackdriver logs](https://github.com/airavata-courses/ScrumLords/issues/151)
  - [Provision staging server for lets-encrypt](https://github.com/airavata-courses/ScrumLords/issues/149)
 
+### Implementation
+**Initial Setup**
+
+1. Install Istio. There are two main ways to install Istio. We first install using Helm charts and work with it. But, it leads to some issues with Grafana and Kiali due to version incompatibility problems. Hence, we remove that and use istioctl cmd tool to install Istio into our project.
+
+**Service Mesh Integration**
+
+1. Enable Sidecar injection into our system and inject a sidecar (envoy proxy) into every microservice pod. There are two main ways to do it: manual and automatic. We choose to use automatic sidecar injection because we didn’t need any custom sidecar configuration for the system and the default configuration is good enough.
+2. Create a Gateway for the system using the istio-gateway.yaml file. We open up the gateway to all hosts. This gateway creates the istio-ingress gateway of our system and is of type LoadBalancer.
+3. Create virtual services for all our microservices using istio-virtualservice.yaml and connect every virtual service to the gateway.
+
+
+**Integrating Observability Tools**
+
+1. Enable grafana using helm charts.
+2. Issue: grafana works on localhost but not on publicIP.
+3. Change grafana from ClusterIP to NodePort. Issue still not fixed
+4. Create telemetry gateway, virtual service and destinationrule.
+5. Create grafana gateway, virtualservice, and destinationrule.
+6. Change grafana from NodePort to ClusterIP again.
+7. Remove telemetry gateway, virtualservice, and destinationrule.
+8. Grafana enabled on public IP.
+9. Enable Kiali using helm charts.
+10. Issue: Kiali works on localhost but not on public IP.
+11. Change kiali from ClusterIP to NodePort.
+12. Create kiali gateway, virtual service and destination rule.
+13. Change Kiali from NodePort to LoadBalancer
+14. Remove kiali custom gateway, virtualservice and destinationrule.
+15. Kiali works on its own publicIP.
+16. Issue: Kiali service mesh architecture graph faulty.
+17. Change kiali from loadbalancer to clusterIP.
+18. Issue: Can't access app through istio-ingressgateway public IP.
+19. Remove helm installation of Istio completely and install using istioctl.
+20. Add firewall rules to GCP for Istio
+21. Fixes the issue in point 18. And we are able to access the app using the public IP of the istio-ingress gateway.
+22. We create the gateway and virtual services again.
 
 ### Team Member Contributions
 
