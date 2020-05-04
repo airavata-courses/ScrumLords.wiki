@@ -35,6 +35,21 @@ We also configured Sentry into all the services and tested the notification to s
  - [Create grafana gateway, virtual service, and destination rule](https://github.com/airavata-courses/ScrumLords/issues/129)
  - [Create telemetry gateway, virtual service, and destination rule](https://github.com/airavata-courses/ScrumLords/issues/130)
  - [Grafana type change to NodePort](https://github.com/airavata-courses/ScrumLords/issues/131)
+ - [Telemetry gateway and virtual service not required?](https://github.com/airavata-courses/ScrumLords/issues/132)
+ - [Enable Kiali](https://github.com/airavata-courses/ScrumLords/issues/133)
+ - [Kiali Public IP issue](https://github.com/airavata-courses/ScrumLords/issues/134)
+ - [Ingressgateway public IP not working](https://github.com/airavata-courses/ScrumLords/issues/135)
+ - [Add additional Istio firewall rules for GCP](https://github.com/airavata-courses/ScrumLords/issues/136)
+ - [Data Retrieval service stopped working](https://github.com/airavata-courses/ScrumLords/issues/137)
+ - [Helm istio chart update error](https://github.com/airavata-courses/ScrumLords/issues/138)
+ - [Kiali as LoadBalancer Node?](https://github.com/airavata-courses/ScrumLords/issues/139)
+ - [Faulty Service mesh visualization in kiali](https://github.com/airavata-courses/ScrumLords/issues/140)
+ - [Investigate unknown nodes in kiali](https://github.com/airavata-courses/ScrumLords/issues/141)
+ - [Openweather API calls limit reached](https://github.com/airavata-courses/ScrumLords/issues/142)
+ - [Testing grafana traffic monitoring](https://github.com/airavata-courses/ScrumLords/issues/143)
+ - [Kiali secret issue](https://github.com/airavata-courses/ScrumLords/issues/144)
+ - [Egress gateway pod crashing](https://github.com/airavata-courses/ScrumLords/issues/145)
+ - [Disable Istio from GKE](https://github.com/airavata-courses/ScrumLords/issues/152)
 
 ### Methodology
 
