@@ -73,6 +73,8 @@ Our evaluation consists of investigating our system on real-time traffic using g
 
 We monitor the per-service latency on grafana and real-time traffic flow on kiali graph.
 
+- Visit the grafana dashboard here: http://35.226.31.68:15031/
+- Visit the Kiali dashboard here: http://35.226.31.68:15029/
 
 ### Conclusions and Outcomes
 - Microservice load testing: We conclude that our data retrieval and model execution services are the slowest services in our architecture. The reason for this could be since both these services connect to the DarkSky API to fetch appropriate data for the system. Meanwhile, the fastest service in our system is the postprocessing service.
