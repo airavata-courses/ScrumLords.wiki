@@ -51,28 +51,21 @@ The lack of such tools led us to implement a Service Mesh on top of our system s
 
 **Integrating Observability Tools**
 
-1. Enable grafana using helm charts.
-2. Issue: grafana works on localhost but not on publicIP.
-3. Change grafana from ClusterIP to NodePort. Issue still not fixed
-4. Create telemetry gateway, virtual service and destinationrule.
-5. Create grafana gateway, virtualservice, and destinationrule.
-6. Change grafana from NodePort to ClusterIP again.
-7. Remove telemetry gateway, virtualservice, and destinationrule.
-8. Grafana enabled on public IP.
-9. Enable Kiali using helm charts.
-10. Issue: Kiali works on localhost but not on public IP.
-11. Change kiali from ClusterIP to NodePort.
-12. Create kiali gateway, virtual service and destination rule.
-13. Change Kiali from NodePort to LoadBalancer
-14. Remove kiali custom gateway, virtualservice and destinationrule.
-15. Kiali works on its own publicIP.
-16. Issue: Kiali service mesh architecture graph faulty.
-17. Change kiali from loadbalancer to clusterIP.
-18. Issue: Can't access app through istio-ingressgateway public IP.
-19. Remove helm installation of Istio completely and install using istioctl.
-20. Add firewall rules to GCP for Istio
-21. Fixes the issue in point 18. And we are able to access the app using the public IP of the istio-ingress gateway.
-22. We create the gateway and virtual services again.
+1. Enable grafana on the system.
+2. The main issue we struggled with was that grafana dashboard worked on localhost but was not accessible using the public IP.
+3. So we try changing grafana service from ClusterIP to NodePort. 
+4. We create a custom gateway, virtual service and destination rules for grafana and telemetry. But, telemetry gateway and virtual service don’t help so we remove them.
+5. Enable Kiali on the system.
+6. Kiali faces the same issue as grafana and only works on localhost.
+7. We try changing Kiali from ClusterIP to NodePort and then to LoadBalancer. We also create custom gateway, virtual service and destination rule for Kiali.
+8. We remove kiali custom gateway, virtualservice and destinationrule before changing it into LoadBalancer.
+9. Grafana and kiali both work on public IP, although Kiali works on its own public IP.
+10. While checking our system architecture graph, we notice that kiali does not show the interaction between all services properly. It lacks the istio-ingress gateway and it shows every service sending data to telemetry. 
+11. We suspect it might be because we created Kiali service as a LoadBalancer type. Hence, we change it back to ClusterIP and experiment with its YAML file to make it work. 
+12. We notice our helm installation of Istio had become corrupt and kiali installation showed incompatibility with pilot and citadel versions.  
+13. Hence, we remove helm installation of Istio completely and do a fresh installation  using istioctl and implement most of the above steps again to make grafana and kiali working.
+14. We add additional firewall rules to our GCP cluster for Istio ingress ports.
+
 
 ### Evaluation
 
