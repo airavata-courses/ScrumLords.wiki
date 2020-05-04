@@ -69,6 +69,8 @@ The lack of such tools led us to implement a Service Mesh on top of our system s
 
 ### Evaluation
 
+Our evaluation consists of investigating ous system on grafana and kiali while load testing using JMeter. We investigate the system architecture using kiali and individual service traffic load using grafana.
+
 ### Conclusions and Outcomes
 
 ### Team Member Contributions
