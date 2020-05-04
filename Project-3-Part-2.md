@@ -1,4 +1,4 @@
-# Report
+# Final Report
 
 ### Final Problem Statement
 
@@ -27,6 +27,8 @@ We also configured Sentry into all the services and tested the notification to s
  - [Add sentry to all services](https://github.com/airavata-courses/ScrumLords/issues/146)
  - [Investigate stackdriver logs](https://github.com/airavata-courses/ScrumLords/issues/151)
  - [Provision staging server for lets-encrypt](https://github.com/airavata-courses/ScrumLords/issues/149)
+
+### Methodology
 
 ### Implementation
 **Initial Setup**
@@ -64,6 +66,8 @@ We also configured Sentry into all the services and tested the notification to s
 20. Add firewall rules to GCP for Istio
 21. Fixes the issue in point 18. And we are able to access the app using the public IP of the istio-ingress gateway.
 22. We create the gateway and virtual services again.
+
+### Evaluation
 
 ### Team Member Contributions
 
