@@ -106,6 +106,7 @@ To evaluate our system, use JMeter (or any other load testing tool) to send traf
 [[https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/grafana-2.png|alt=alternate_text]]
 
 We evaluate our system on kiali by sending **consistent traffic** to visualize the flow of traffic. We observe an unknown passthrough cluster and an unknown node in the system.
+(**Note:**Open these images in new tab for better visibility)
 [[https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/kiali-1.png|alt=alternate_text]]
 
 [[https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/kiali-2.png|alt=alternate_text]]
