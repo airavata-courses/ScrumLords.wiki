@@ -99,11 +99,16 @@ We monitor the per-service latency on grafana and real-time traffic flow on kial
 - Visit the grafana dashboard here: http://35.226.31.68:15031/
 - Visit the Kiali dashboard here: http://35.226.31.68:15029/ (username:admin;pwd:admin)
 
-To evaluate our system, use JMeter (or any other load testing tool) to send traffic to our system. Then go to the above usrls to access the dashboards. We evaluate the system in two scenarios:
+To evaluate our system, use JMeter (or any other load testing tool) to send traffic to our system. Then go to the above URLs to access the dashboards. We evaluate the system in two scenarios:
 - **Consistent traffic:** We send 50 requests per minute for 5 minutes to monitor all services in less but consistent traffic. 
 [[https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/grafana-1.png|alt=alternate_text]]
 - **High Load:** We send 250 requests in one second to the system to break the system. The data retrieval service breaks after a certain point, mainly due to DarkSky API calls.
 [[https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/grafana-2.png|alt=alternate_text]]
+
+We evaluate our system on kiali by sending **consistent traffic** to visualize the flow of traffic. We observe an unknown passthrough cluster and an unknown node in the system.
+[[https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/kiali-1.png|alt=alternate_text]]
+
+[[https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/kiali-2.png|alt=alternate_text]]
 
 ### Conclusions and Outcomes
 - Microservice load testing: We conclude that our data retrieval and model execution services are the slowest services in our architecture. The reason for this could be since both these services connect to the DarkSky API to fetch appropriate data for the system. Meanwhile, the fastest service in our system is the postprocessing service.
