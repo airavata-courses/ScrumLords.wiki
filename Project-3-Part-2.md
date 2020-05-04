@@ -134,7 +134,7 @@ We evaluate our system on kiali by sending **consistent traffic** to visualize t
  - Contribution #2
 
 #### Yashvardhan Jain
-
+**Contributions**
  - Integrate Istio into existing system.
  - Set up grafana monitoring tool.
  - Set up kiali observability tool.
@@ -143,3 +143,33 @@ We evaluate our system on kiali by sending **consistent traffic** to visualize t
  - Debugging istio proxy and grafana/kiali failure on system.
  - Testing load on individual services using JMeter and Grafana.
  - Experimenting with opensource Istio vs GKE's Istio offering.
+**Commits**
+ - https://github.com/airavata-courses/ScrumLords/commit/31d582b6be6a37a2658d4f781122110eda52fd9f
+ - https://github.com/airavata-courses/ScrumLords/commit/13a7536118b65358a0ca3aec9b52bc71f8b943af
+ - https://github.com/airavata-courses/ScrumLords/commit/68f149e72b5a46e806a369511fee3fe2aee2dc44
+ - https://github.com/airavata-courses/ScrumLords/commit/d0af452ebabd9f36ce437bfaec35bee7294188fd
+ - https://github.com/airavata-courses/ScrumLords/commit/71ea6fe6aa449ff5453c1d7e09a4b25e2bbc00ac
+**Issues**
+ - [Inject Istio Envoy Proxy sidecars](https://github.com/airavata-courses/ScrumLords/issues/124)
+ - [Create Istio Gateway](https://github.com/airavata-courses/ScrumLords/issues/125)
+ - [Create Istio Virtual services](https://github.com/airavata-courses/ScrumLords/issues/126)
+ - [Enable grafana dashboard](https://github.com/airavata-courses/ScrumLords/issues/127)
+ - [Grafana public IP inaccesible](https://github.com/airavata-courses/ScrumLords/issues/128)
+ - [Create grafana gateway, virtual service, and destination rule](https://github.com/airavata-courses/ScrumLords/issues/129)
+ - [Create telemetry gateway, virtual service, and destination rule](https://github.com/airavata-courses/ScrumLords/issues/130)
+ - [Grafana type change to NodePort](https://github.com/airavata-courses/ScrumLords/issues/131)
+ - [Telemetry gateway and virtual service not required?](https://github.com/airavata-courses/ScrumLords/issues/132)
+ - [Enable Kiali](https://github.com/airavata-courses/ScrumLords/issues/133)
+ - [Kiali Public IP issue](https://github.com/airavata-courses/ScrumLords/issues/134)
+ - [Ingressgateway public IP not working](https://github.com/airavata-courses/ScrumLords/issues/135)
+ - [Add additional Istio firewall rules for GCP](https://github.com/airavata-courses/ScrumLords/issues/136)
+ - [Data Retrieval service stopped working](https://github.com/airavata-courses/ScrumLords/issues/137)
+ - [Helm istio chart update error](https://github.com/airavata-courses/ScrumLords/issues/138)
+ - [Kiali as LoadBalancer Node?](https://github.com/airavata-courses/ScrumLords/issues/139)
+ - [Faulty Service mesh visualization in kiali](https://github.com/airavata-courses/ScrumLords/issues/140)
+ - [Investigate unknown nodes in kiali](https://github.com/airavata-courses/ScrumLords/issues/141)
+ - [Openweather API calls limit reached](https://github.com/airavata-courses/ScrumLords/issues/142)
+ - [Testing grafana traffic monitoring](https://github.com/airavata-courses/ScrumLords/issues/143)
+ - [Kiali secret issue](https://github.com/airavata-courses/ScrumLords/issues/144)
+ - [Egress gateway pod crashing](https://github.com/airavata-courses/ScrumLords/issues/145)
+ - [Disable Istio from GKE](https://github.com/airavata-courses/ScrumLords/issues/152)
