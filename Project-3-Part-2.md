@@ -87,7 +87,7 @@ We also configured Sentry into all the services and tested the notification to s
  - Contribution #1
  - Contribution #2
 
-#### Yash Jain
+#### Yashvardhan Jain
 
  - Integrate Istio into existing system.
  - Set up grafana monitoring tool.
