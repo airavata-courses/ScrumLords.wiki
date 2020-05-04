@@ -23,10 +23,18 @@ We also configured Sentry into all the services and tested the notification to s
 
  - [Slack channel for reporting error logs](https://github.com/airavata-courses/ScrumLords/issues/147)
  - [Provision production server for lets-encrypt](https://github.com/airavata-courses/ScrumLords/issues/150)
+ - [Inject Istio Envoy Proxy sidecars](https://github.com/airavata-courses/ScrumLords/issues/124)
  - [Add TLS certificates using cert-manager](https://github.com/airavata-courses/ScrumLords/issues/148)
+ - [Create Istio Gateway](https://github.com/airavata-courses/ScrumLords/issues/125)
+ - [Create Istio Virtual services](https://github.com/airavata-courses/ScrumLords/issues/126)
  - [Add sentry to all services](https://github.com/airavata-courses/ScrumLords/issues/146)
+ - [Enable grafana dashboard](https://github.com/airavata-courses/ScrumLords/issues/127)
  - [Investigate stackdriver logs](https://github.com/airavata-courses/ScrumLords/issues/151)
+ - [Grafana public IP inaccesible](https://github.com/airavata-courses/ScrumLords/issues/128)
  - [Provision staging server for lets-encrypt](https://github.com/airavata-courses/ScrumLords/issues/149)
+ - [Create grafana gateway, virtual service, and destination rule](https://github.com/airavata-courses/ScrumLords/issues/129)
+ - [Create telemetry gateway, virtual service, and destination rule](https://github.com/airavata-courses/ScrumLords/issues/130)
+ - [Grafana type change to NodePort](https://github.com/airavata-courses/ScrumLords/issues/131)
 
 ### Methodology
 
