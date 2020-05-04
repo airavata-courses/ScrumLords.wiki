@@ -85,5 +85,11 @@ We also configured Sentry into all the services and tested the notification to s
 
 #### Yash Jain
 
- - Contribution #1
- - Contribution #2
+ - Integrate Istio into existing system.
+ - Set up grafana monitoring tool.
+ - Set up kiali observability tool.
+ - Set up istio gateway and virtual services.
+ - Experiment with making kiali and grafana available over public IP.
+ - Debugging istio proxy and grafana/kiali failure on system.
+ - Testing load on individual services using JMeter and Grafana.
+ - Experimenting with opensource Istio vs GKE's Istio offering.
