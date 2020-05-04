@@ -1,3 +1,4 @@
+
 # Final Report
 
 ### Final Problem Statement
@@ -128,14 +129,21 @@ While we were able to investigate many such things about our system, there are s
 
 #### Bobby Rathore
 
- - Add horizontal pod autoscaling to all services.
+ - Add horizontal pod autoscaling to all services. ([commit](https://github.com/airavata-courses/ScrumLords/commit/368a5a805d8234f76a0059ad18c428851751a0b9))
  - Add automatic node scaling for GKE worker nodes.
- - Integrate all microservices with Sentry monitoring tool.
+ - Integrate all microservices with Sentry monitoring tool. ([commit](https://github.com/airavata-courses/ScrumLords/commit/f6c9fa03892c3d48fc1c65a3389ee53f83c1e50f))
  - Add stackdriver monitoring to kubernetes cluster.
  - Implement Anthos security mesh (internal GCP) to compare results with Istio's.
- - Provision TLS certificates for all services using cert-manager.
- - Register the certificates on Lets-Encrypt staging and production servers for individual service authorization (HTTPs).
+ - Provision TLS certificates for all services using cert-manager. ([commit](https://github.com/airavata-courses/ScrumLords/commit/04101bbea1a23acc63346c2b2dfc29a04e725f92))
+ - Register the certificates on Lets-Encrypt staging and production servers for individual service authorization (HTTPs). ([commit](https://github.com/airavata-courses/ScrumLords/commit/95da1902100c11970ce01cd14dce5e3d0280384a))
  - Debugging and tracing deployment failures on Istio sidecars.
+ - ***Issues***:
+	 - [Slack channel for reporting error logs](https://github.com/airavata-courses/ScrumLords/issues/147)
+	 - [Provision production server for lets-encrypt](https://github.com/airavata-courses/ScrumLords/issues/150)
+	 - [Add TLS certificates using cert-manager](https://github.com/airavata-courses/ScrumLords/issues/148)
+	 - [Add sentry to all services](https://github.com/airavata-courses/ScrumLords/issues/146)
+	 - [Investigate stackdriver logs](https://github.com/airavata-courses/ScrumLords/issues/151)
+	 - [Provision staging server for lets-encrypt](https://github.com/airavata-courses/ScrumLords/issues/149)
 
 #### Dhruv Yadwadkar
 
@@ -144,7 +152,7 @@ While we were able to investigate many such things about our system, there are s
 
 #### Yashvardhan Jain
 
-**Contributions**
+***Contributions***
  - Integrate Istio into existing system.
  - Set up grafana monitoring tool.
  - Set up kiali observability tool.
@@ -154,14 +162,14 @@ While we were able to investigate many such things about our system, there are s
  - Testing load on individual services using JMeter and Grafana.
  - Experimenting with opensource Istio vs GKE's Istio offering.
 
-**Commits**
+***Commits***
  - [Commit #1](https://github.com/airavata-courses/ScrumLords/commit/31d582b6be6a37a2658d4f781122110eda52fd9f)
  - [Commit #2](https://github.com/airavata-courses/ScrumLords/commit/13a7536118b65358a0ca3aec9b52bc71f8b943af)
  - [Commit #3](https://github.com/airavata-courses/ScrumLords/commit/68f149e72b5a46e806a369511fee3fe2aee2dc44)
  - [Commit #4](https://github.com/airavata-courses/ScrumLords/commit/d0af452ebabd9f36ce437bfaec35bee7294188fd)
  - [Commit #5](https://github.com/airavata-courses/ScrumLords/commit/71ea6fe6aa449ff5453c1d7e09a4b25e2bbc00ac)
 
-**Issues**
+***Issues***
  - [Inject Istio Envoy Proxy sidecars](https://github.com/airavata-courses/ScrumLords/issues/124)
  - [Create Istio Gateway](https://github.com/airavata-courses/ScrumLords/issues/125)
  - [Create Istio Virtual services](https://github.com/airavata-courses/ScrumLords/issues/126)
