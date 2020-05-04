@@ -147,8 +147,34 @@ While we were able to investigate many such things about our system, there are s
 
 #### Dhruv Yadwadkar
 
- - Contribution #1
- - Contribution #2
+***Contributions***
+ - Integrate Istio into existing system.
+ - Set up grafana monitoring tool.
+ - Set up kiali observability tool.
+ - Set up istio gateway and virtual services.
+ - Debugging istio proxy and grafana/kiali failure on system.
+ - Testing load on individual services using JMeter and Grafana.
+ - Experimenting with opensource Istio vs GKE's Istio offering.
+ - Integrate Istio mTLS for the service mesh.
+
+***Commits***
+ - [Commit #1](https://github.com/airavata-courses/ScrumLords/commit/9fa8e7095e9b35b59b61b0cb4ba9e43503e68276)
+ - [Commit #2](https://github.com/airavata-courses/ScrumLords/commit/15ae59eb4802c0dae0af743d3010f1c557d63f20)
+ - [Commit #3](https://github.com/airavata-courses/ScrumLords/commit/6ab3151c6ddb52b63f67cf3ff17cb1d046d578ef)
+ - [Commit #4](https://github.com/airavata-courses/ScrumLords/commit/1bcc019e4ae302dd9f65f3c1c930e3c6fb065f0d)
+ - [Commit #5](https://github.com/airavata-courses/ScrumLords/commit/5c77506f19a2be8eaae21aaaaf09c8dcd4bbdfa3)
+
+***Issues***
+ - [Inject Istio Envoy Proxy sidecars](https://github.com/airavata-courses/ScrumLords/issues/124)
+ - [Create Istio Gateway](https://github.com/airavata-courses/ScrumLords/issues/125)
+ - [Create Istio Virtual services](https://github.com/airavata-courses/ScrumLords/issues/126)
+ - [Enable grafana dashboard](https://github.com/airavata-courses/ScrumLords/issues/127)
+ - [Enable Kiali](https://github.com/airavata-courses/ScrumLords/issues/133)
+ - [Data Retrieval service stopped working](https://github.com/airavata-courses/ScrumLords/issues/137)
+ - [Testing grafana traffic monitoring](https://github.com/airavata-courses/ScrumLords/issues/143)
+ - [Egress gateway pod crashing](https://github.com/airavata-courses/ScrumLords/issues/145)
+ - [Disable Istio from GKE](https://github.com/airavata-courses/ScrumLords/issues/152)
+ - [Enable mutual TLS for Service Mesh](https://github.com/airavata-courses/ScrumLords/issues/153)
 
 #### Yashvardhan Jain
 
