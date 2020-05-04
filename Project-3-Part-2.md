@@ -69,7 +69,10 @@ The lack of such tools led us to implement a Service Mesh on top of our system s
 
 ### Evaluation
 
-Our evaluation consists of investigating ous system on grafana and kiali while load testing using JMeter. We investigate the system architecture using kiali and individual service traffic load using grafana.
+Our evaluation consists of investigating our system on real-time traffic using grafana and kiali. We use JMeter to send consistent traffic to our system and monitor the changes on grafana and kiali.
+
+We monitor the per-service latency on grafana and real-time traffic flow on kiali graph.
+
 
 ### Conclusions and Outcomes
 - Microservice load testing: We conclude that our data retrieval and model execution services are the slowest services in our architecture. The reason for this could be since both these services connect to the DarkSky API to fetch appropriate data for the system. Meanwhile, the fastest service in our system is the postprocessing service.
