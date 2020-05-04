@@ -106,15 +106,19 @@ To evaluate our system, use JMeter (or any other load testing tool) to send traf
 [[https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/grafana-2.png|alt=alternate_text]]
 
 We evaluate our system on kiali by sending **consistent traffic** to visualize the flow of traffic. We observe an unknown passthrough cluster and an unknown node in the system.
-(**Note:**Open these images in new tab for better visibility)
+
+(**Note:** Open these images in new tab for better visibility)
 [[https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/kiali-1.png|alt=alternate_text]]
 
 [[https://github.com/airavata-courses/ScrumLords/blob/master/diagrams/kiali-2.png|alt=alternate_text]]
 
 ### Conclusions and Outcomes
-- Microservice load testing: We conclude that our data retrieval and model execution services are the slowest services in our architecture. The reason for this could be since both these services connect to the DarkSky API to fetch appropriate data for the system. Meanwhile, the fastest service in our system is the postprocessing service.
 
-- Architecture observations: Visualizing the architecture in kiali presents to us a clearer picture of how the services are connecting with each other. We make some peculiar observations in the graph created by kiali. Every service seems to be sending data to a common node (Passthrough cluster). Looking at the kiali documentation, we suspect it could be our Pubsub message handler. Also, we see traffic going out of an unknown node. According to the kiali documentation, this could be our kubernetes liveness probe. 
+- **Microservice load testing:** We conclude that our data retrieval and model execution services are the slowest services in our architecture. The reason for this could be since both these services connect to the DarkSky API to fetch appropriate data for the system. Meanwhile, the fastest service in our system is the postprocessing service.
+
+- **Architecture observations:** Visualizing the architecture in kiali presents to us a clearer picture of how the services are connecting with each other. We make some peculiar observations in the graph created by kiali. Every service seems to be sending data to a common node (Passthrough cluster). Looking at the kiali documentation, we suspect it could be our Pubsub message handler. Also, we see traffic going out of an unknown node. According to the kiali documentation, this could be our kubernetes liveness probe.
+
+In conclusion, we can see the clear benefits of adding a Service Mesh layer on top of the existing distributed system architecture on Kubernetes. Not only does it allow better monitoring of traffic and the system architecture in real-time, but it also allows for more control on traffic routing using virtual services and destination/route rules. 
 
 ### Team Member Contributions
 
