@@ -147,11 +147,11 @@ We evaluate our system on kiali by sending **consistent traffic** to visualize t
  - Experimenting with opensource Istio vs GKE's Istio offering.
 
 **Commits**
- - https://github.com/airavata-courses/ScrumLords/commit/31d582b6be6a37a2658d4f781122110eda52fd9f
- - https://github.com/airavata-courses/ScrumLords/commit/13a7536118b65358a0ca3aec9b52bc71f8b943af
- - https://github.com/airavata-courses/ScrumLords/commit/68f149e72b5a46e806a369511fee3fe2aee2dc44
- - https://github.com/airavata-courses/ScrumLords/commit/d0af452ebabd9f36ce437bfaec35bee7294188fd
- - https://github.com/airavata-courses/ScrumLords/commit/71ea6fe6aa449ff5453c1d7e09a4b25e2bbc00ac
+ - [Commit #1](https://github.com/airavata-courses/ScrumLords/commit/31d582b6be6a37a2658d4f781122110eda52fd9f)
+ - [Commit #2](https://github.com/airavata-courses/ScrumLords/commit/13a7536118b65358a0ca3aec9b52bc71f8b943af)
+ - [Commit #3](https://github.com/airavata-courses/ScrumLords/commit/68f149e72b5a46e806a369511fee3fe2aee2dc44)
+ - [Commit #4](https://github.com/airavata-courses/ScrumLords/commit/d0af452ebabd9f36ce437bfaec35bee7294188fd)
+ - [Commit #5](https://github.com/airavata-courses/ScrumLords/commit/71ea6fe6aa449ff5453c1d7e09a4b25e2bbc00ac)
 
 **Issues**
  - [Inject Istio Envoy Proxy sidecars](https://github.com/airavata-courses/ScrumLords/issues/124)
