@@ -74,6 +74,8 @@ Our evaluation consists of investigating ous system on grafana and kiali while l
 ### Conclusions and Outcomes
 - Microservice load testing: We conclude that our data retrieval and model execution services are the slowest services in our architecture. The reason for this could be since both these services connect to the DarkSky API to fetch appropriate data for the system. Meanwhile, the fastest service in our system is the postprocessing service.
 
+- Architecture observations: Visualizing the architecture in kiali presents to us a clearer picture of how the services are connecting with each other. We make some peculiar observations in the graph created by kiali. Every service seems to be sending data to a common node (Passthrough cluster). Looking at the kiali documentation, we suspect it could be our Pubsub message handler. Also, we see traffic going out of an unknown node. According to the kiali documentation, this could be our kubernetes liveness probe. 
+
 ### Team Member Contributions
 
 #### Bobby Rathore
